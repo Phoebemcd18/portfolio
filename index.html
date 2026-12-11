@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoebe McDermott — UGC Creator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blush:#ffeef5; --blush-2:#ffdbe9; --pink:#ff7cb3; --wine:#891e1e; --wine-deep:#5e1212;
+  --ink:#1f0d0d; --cream:#fff8fb;
+  --display:'Anton',Impact,sans-serif; --serif:'DM Serif Display',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--blush);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+
+/* ---------- nav ---------- */
+nav{position:fixed;inset:16px 0 auto;z-index:50;display:flex;justify-content:center;pointer-events:none}
+.nav-in{pointer-events:auto;display:flex;gap:4px;padding:6px;border-radius:99px;background:rgba(255,238,245,.82);backdrop-filter:blur(12px);border:1px solid rgba(137,30,30,.14);box-shadow:0 8px 30px rgba(137,30,30,.08)}
+.nav-in a{text-decoration:none;font-size:14px;font-weight:500;padding:8px 16px;border-radius:99px;color:var(--wine);transition:background .2s,color .2s}
+.nav-in a:hover{background:var(--wine);color:var(--blush)}
+.nav-in a.cta{background:var(--wine);color:var(--blush)}
+.nav-in a.cta:hover{background:var(--pink);color:var(--wine-deep)}
+
+/* ---------- hero ---------- */
+.hero{min-height:min(100svh,860px);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px;padding:110px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;background:var(--wine);color:#fff;font-family:var(--display);letter-spacing:.06em;font-size:20px;padding:8px 20px;border-radius:99px;transform:rotate(-2deg)}
+.eyebrow .dot{width:9px;height:9px;border-radius:50%;background:var(--pink);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.5}}
+.hero h1{font-family:var(--display);color:var(--wine);font-weight:400;font-size:clamp(64px,10.5vw,160px);line-height:.86;letter-spacing:-.01em;margin:26px 0 22px;text-transform:uppercase}
+.hero h1 span{display:block}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--wine)}
+.hero p.lede{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);line-height:1.2;max-width:30ch;color:var(--wine-deep)}
+.hero p.lede em{color:var(--pink);font-style:italic;-webkit-text-stroke:.4px var(--wine)}
+.niches{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.niches span{border:1.5px solid var(--wine);color:var(--wine);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:500}
+.hero>div{min-width:0}
+.hero-media{position:relative;justify-self:center}
+.hero-media .phone{width:min(330px,72vw);transform:rotate(4deg)}
+.sticker{position:absolute;font-family:var(--display);text-transform:uppercase;line-height:1;border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(94,18,18,.18)}
+.sticker.s1{background:var(--pink);color:var(--wine-deep);left:-58px;top:18%;transform:rotate(-8deg);font-size:28px;text-align:center}
+.sticker.s1 small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.08em;margin-top:4px;font-weight:700}
+.sticker.s2{background:var(--wine);color:var(--blush);right:-40px;bottom:14%;transform:rotate(7deg);font-size:20px}
+.sticker.s3{background:#fff;color:var(--wine);left:-20px;bottom:4%;transform:rotate(-4deg);font-family:var(--serif);text-transform:none;font-size:18px;font-style:italic}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--wine);color:var(--blush);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:10px -2vw 0;border-block:3px solid var(--pink)}
+.track{display:flex;gap:46px;width:max-content;animation:scroll 38s linear infinite;font-family:var(--display);font-size:32px;text-transform:uppercase;letter-spacing:.02em}
+.track span{display:flex;align-items:center;gap:46px;white-space:nowrap}
+.track span::after{content:"✦";color:var(--pink);font-size:22px}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- section basics ---------- */
+section{padding:clamp(40px,6vw,72px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(20px,3vw,34px);flex-wrap:wrap}
+.sec-head h2{font-family:var(--display);font-weight:400;color:var(--wine);text-transform:uppercase;font-size:clamp(46px,7vw,96px);line-height:.9}
+.sec-head h2 i{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--pink);-webkit-text-stroke:1px var(--wine)}
+.sec-head p{max-width:38ch;color:var(--wine-deep)}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:var(--cream);border:1.5px solid rgba(137,30,30,.15);border-radius:28px;padding:30px 26px;transition:transform .3s,background .3s}
+.stat:hover{transform:translateY(-6px) rotate(-1deg);background:#fff}
+.stat b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(48px,6vw,78px);line-height:1;color:var(--wine)}
+.stat span{font-size:15px;color:var(--wine-deep)}
+
+/* ---------- brands ---------- */
+.brand-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.brand{position:relative;aspect-ratio:1.5;border-radius:24px;background:var(--cream);border:1.5px solid rgba(137,30,30,.14);display:grid;place-items:center;text-align:center;padding:16px;overflow:hidden;cursor:default;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.brand.has-logo img{position:absolute;inset:14% 12%;width:76%;height:72%;object-fit:contain;transition:transform .35s}
+.brand.cover img{inset:0;width:100%;height:100%;object-fit:cover}
+.brand.fh img{inset:0;width:100%;height:100%;object-fit:contain}
+.brand:hover img{transform:scale(1.06)}
+.brand .name{font-family:var(--serif);font-size:22px;line-height:1.05;color:var(--wine);transition:transform .35s,opacity .3s}
+.brand .tag{position:absolute;inset:0;display:grid;place-items:center;background:var(--wine);color:var(--blush);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transform:translateY(101%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.brand:hover{transform:translateY(-4px) rotate(1.5deg);border-color:var(--wine)}
+.brand:hover .tag{transform:none}
+.brand:nth-child(3n+2):hover{transform:translateY(-4px) rotate(-1.5deg)}
+
+/* ---------- case study ---------- */
+.case{background:var(--wine);color:var(--blush);border-radius:44px;padding:clamp(34px,5vw,70px);display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center;position:relative;overflow:hidden}
+.case::before{content:"4X";position:absolute;right:-30px;top:-80px;font-family:var(--display);font-size:380px;line-height:1;color:rgba(255,124,179,.09);pointer-events:none}
+.case .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--pink)}
+.case h3{font-family:var(--display);font-weight:400;font-size:clamp(46px,6vw,84px);line-height:.9;text-transform:uppercase;margin:14px 0 18px}
+.case h3 i{font-family:var(--serif);text-transform:none;color:var(--pink)}
+.case p{max-width:40ch;opacity:.92}
+.case .phones{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.case .phones .cp:nth-child(even){transform:translateY(-24px)}
+.case .cap{display:block;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blush);text-align:center;line-height:1.3}
+@media (max-width:600px){.case .phones{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- phone frame ---------- */
+.phone{position:relative;aspect-ratio:9/16;border-radius:30px;background:var(--ink);padding:7px;box-shadow:0 22px 50px rgba(94,18,18,.25);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.screen{position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,var(--pink),var(--blush-2) 55%,#fff)}
+.screen video,.screen img{width:100%;height:100%;object-fit:cover}
+.screen .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;color:var(--wine)}
+.screen .ph .big{font-family:var(--display);text-transform:uppercase;font-size:clamp(18px,1.8vw,26px);line-height:.95;letter-spacing:.01em;overflow-wrap:anywhere;hyphens:auto}
+.screen .ph .play{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.75);display:grid;place-items:center;align-self:center;margin:auto 0;transition:transform .3s}
+.screen .ph .play::before{content:"";border-left:14px solid var(--wine);border-block:9px solid transparent;margin-left:4px}
+.screen .ph small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.7}
+.case .screen{background:linear-gradient(160deg,#ffb3d2,var(--blush) 60%,#fff)}
+
+/* ---------- work gallery ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.filters button{font:inherit;font-size:15px;font-weight:500;border:1.5px solid var(--wine);background:transparent;color:var(--wine);border-radius:99px;padding:9px 18px;cursor:pointer;transition:all .2s}
+.filters button:hover{background:var(--blush-2)}
+.filters button.on{background:var(--wine);color:var(--blush)}
+.filters button sup{font-size:11px;margin-left:3px;opacity:.7}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 20px}
+.card{cursor:pointer;transition:opacity .35s,transform .35s}
+.card.hide{display:none}
+.card.pop{animation:popin .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes popin{from{opacity:0;transform:translateY(20px) scale(.96)}}
+.card:hover .phone{transform:translateY(-8px) rotate(-2deg)}
+.card:nth-child(even):hover .phone{transform:translateY(-8px) rotate(2deg)}
+.card:hover .play{transform:scale(1.15)}
+.card{position:relative}
+.views{position:absolute;top:10px;right:10px;z-index:2;background:#fff;color:var(--wine);font-size:11px;font-weight:700;letter-spacing:.04em;padding:5px 10px;border-radius:99px;box-shadow:0 6px 16px rgba(94,18,18,.25)}
+.case .cp{position:relative}
+.case .views{top:-12px;right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}
+.case2{margin-top:clamp(18px,3vw,30px);background:var(--pink);color:var(--wine-deep)}
+.case2::before{content:"2X";color:rgba(137,30,30,.1)}
+.case2 .kicker{color:var(--wine)}
+.case2 h3 i{color:var(--blush);-webkit-text-stroke:1.2px var(--wine)}
+.case2 .cap{color:var(--wine-deep)}
+.case2 .phones{grid-template-columns:repeat(2,minmax(0,200px));justify-content:center}
+.toppick{position:absolute;top:10px;left:10px;z-index:2;background:var(--wine);color:var(--blush);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:99px;box-shadow:0 6px 16px rgba(94,18,18,.25)}
+.card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}
+.card .meta b{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--wine)}
+.card .meta span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--blush-2);color:var(--wine);padding:4px 10px;border-radius:99px;white-space:nowrap}
+
+/* ---------- testimonial ---------- */
+.testi-sec{}
+.spot{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(14px,3vw,40px);align-items:center;background:var(--wine);border-radius:44px;padding:clamp(16px,4vw,50px);position:relative;overflow:hidden}
+.spot::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,124,179,.35),transparent 70%);left:-120px;bottom:-160px;pointer-events:none}
+.spot-media{text-align:center;position:relative;z-index:1}
+.spot-media .phone{width:100%;max-width:300px;margin:0 auto;transform:rotate(-3deg);cursor:pointer;box-shadow:0 22px 50px rgba(0,0,0,.35)}
+.spot-label{display:block;margin-top:18px;font-family:var(--display);text-transform:uppercase;font-size:clamp(15px,2.2vw,26px);line-height:1;color:var(--blush)}
+.spot-sub{display:block;margin-top:6px;font-family:var(--serif);font-style:italic;font-size:clamp(13px,1.6vw,18px);color:var(--pink)}
+.spot-hint{display:inline-block;margin-top:10px;font-size:clamp(10px,1.1vw,13px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blush);opacity:.75}
+.spot .testi{transform:rotate(1.5deg);position:relative;z-index:1}
+@media (max-width:700px){
+  .spot{border-radius:28px}
+  .spot .testi{padding:22px 16px;border-radius:24px}
+  .spot .testi::before{font-size:110px;left:12px;top:-22px}
+  .spot .testi::after{font-size:110px;right:12px;bottom:-62px}
+  .spot .testi{padding-bottom:30px}
+  .spot .testi blockquote{font-size:15px;line-height:1.3;margin:10px auto 14px}
+  .spot .testi figcaption b{padding:7px 12px;font-size:12px}
+  .spot .testi figcaption .role{font-size:11px}
+  .spot .testi .kicker{font-size:10px}
+  .spot-hint{display:none}
+}
+.testi{position:relative;background:var(--pink);color:var(--wine-deep);border-radius:44px;padding:clamp(40px,6vw,80px);text-align:center;transform:rotate(-1deg);box-shadow:0 22px 50px rgba(94,18,18,.15)}
+.testi::before{content:"“";position:absolute;left:30px;top:-40px;font-family:var(--serif);font-size:220px;line-height:1;color:var(--wine)}
+.testi .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--wine)}
+.testi blockquote{font-family:var(--serif);font-size:clamp(24px,3vw,38px);line-height:1.2;max-width:30ch;margin:18px auto 26px;color:var(--wine-deep)}
+.testi figcaption .role{display:block;margin-top:10px;font-size:14px;font-weight:500;color:var(--wine-deep)}
+.testi figcaption b{display:inline-block;background:var(--wine);color:var(--blush);border-radius:99px;padding:10px 22px;font-weight:700;letter-spacing:.04em}
+
+/* ---------- testimonial carousel ---------- */
+.tcar{overflow:hidden;border-radius:44px}
+.tc-track{display:flex;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tc-slide{flex:0 0 100%;display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,4vw,56px);align-items:center;background:var(--pink);color:var(--wine-deep);border-radius:44px;padding:clamp(26px,5vw,64px);position:relative;overflow:hidden}
+.tc-slide.alt{background:var(--wine);color:var(--blush)}
+.tc-slide::before{content:"“";position:absolute;right:clamp(16px,4vw,50px);top:-34px;font-family:var(--serif);font-size:clamp(140px,16vw,240px);line-height:1;color:var(--wine);opacity:.9}
+.tc-slide.alt::before{color:var(--pink)}
+.tc-logo{width:clamp(90px,15vw,190px);aspect-ratio:1;object-fit:contain;background:#fff;border-radius:28px;padding:14px;box-shadow:0 12px 30px rgba(0,0,0,.15);transform:rotate(-4deg)}
+.tc-slide .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.8}
+.tc-slide blockquote{font-family:var(--serif);font-size:clamp(18px,2.6vw,34px);line-height:1.2;margin:12px 0 20px;max-width:40ch;position:relative;z-index:1}
+.tc-slide blockquote::before{content:"“"}.tc-slide blockquote::after{content:"”"}
+.tc-slide figcaption b{display:inline-block;background:var(--wine);color:var(--blush);border-radius:99px;padding:9px 18px;font-weight:700;margin-right:10px}
+.tc-slide.alt figcaption b{background:var(--pink);color:var(--wine-deep)}
+.tc-slide figcaption span{font-size:14px;font-weight:500}
+.tc-nav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:20px}
+.tc-btn{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--wine);background:transparent;color:var(--wine);font-size:20px;cursor:pointer;transition:all .2s}
+.tc-btn:hover{background:var(--wine);color:var(--blush)}
+.tc-dots{display:flex;gap:8px}
+.tc-dots button{width:10px;height:10px;border-radius:99px;border:0;background:rgba(137,30,30,.25);cursor:pointer;transition:all .3s;padding:0}
+.tc-dots button.on{width:28px;background:var(--wine)}
+@media (max-width:600px){.tcar,.tc-slide{border-radius:28px}.tc-slide{grid-template-columns:1fr;justify-items:center;text-align:center}.tc-slide figcaption span{display:block;margin-top:8px}}
+
+/* ---------- testimonial 2 ---------- */
+.testi2{margin-top:clamp(18px,3vw,30px);background:var(--cream);border:1.5px solid rgba(137,30,30,.15);border-radius:44px;padding:clamp(22px,4vw,50px);display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3.5vw,44px);align-items:center;position:relative;transform:rotate(-.6deg)}
+.testi2::before{content:"“";position:absolute;right:clamp(20px,4vw,50px);top:-30px;font-family:var(--serif);font-size:clamp(120px,14vw,200px);line-height:1;color:var(--pink);-webkit-text-stroke:1.5px var(--wine)}
+.t2-logo{width:clamp(96px,16vw,200px);aspect-ratio:1;object-fit:contain;background:#fff;border-radius:28px;padding:14px;box-shadow:0 12px 30px rgba(94,18,18,.12);transform:rotate(-4deg)}
+.testi2 .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--pink);-webkit-text-stroke:.3px var(--wine)}
+.testi2 blockquote{font-family:var(--serif);font-size:clamp(17px,2.4vw,30px);line-height:1.22;color:var(--wine-deep);margin:10px 0 16px;max-width:42ch}
+.testi2 blockquote::after{content:"”";color:var(--pink);-webkit-text-stroke:1px var(--wine)}
+.testi2 figcaption{font-size:clamp(13px,1.3vw,16px);color:var(--wine)}
+.testi2 figcaption b{display:inline-block;background:var(--wine);color:var(--blush);border-radius:99px;padding:7px 16px;margin-right:6px}
+@media (max-width:600px){.testi2{grid-template-columns:1fr;text-align:center;justify-items:center;border-radius:28px}.testi2 blockquote{margin-inline:auto}}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,5vw,70px);align-items:center}
+.about .phone{width:100%;max-width:380px;justify-self:center}
+.about .phone.rv.in{transform:rotate(-3deg)}
+.about-text h2{font-family:var(--display);font-weight:400;color:var(--wine);text-transform:uppercase;font-size:clamp(44px,9vw,150px);line-height:.85;letter-spacing:-.01em;margin-bottom:clamp(14px,2.5vw,30px)}
+.about-text h2 span{display:block;color:transparent;-webkit-text-stroke:2px var(--wine)}
+.about-text p{color:var(--wine);font-size:clamp(14px,1.4vw,19px);line-height:1.5}
+.about-text p+p{margin-top:clamp(10px,1.4vw,16px)}
+@media (max-width:700px){.about{grid-template-columns:42% 1fr;align-items:start}.about-text h2 span{-webkit-text-stroke:1.2px var(--wine)}.about-text p{font-size:13.5px;line-height:1.45}}
+
+/* ---------- statement ---------- */
+.statement-sec{padding:clamp(20px,3vw,36px) 0;text-align:center}
+.statement{font-family:var(--serif);color:var(--wine);font-size:clamp(46px,7.4vw,104px);line-height:1.02;max-width:15ch;margin:0 auto;letter-spacing:-.01em}
+.statement em{font-style:italic;color:var(--pink);-webkit-text-stroke:1.5px var(--wine)}
+.statement .q{color:var(--pink);-webkit-text-stroke:1.5px var(--wine);font-size:1.3em;line-height:0;vertical-align:-.28em}
+.statement .q:first-child{margin-right:.06em}
+.statement .q:last-child{margin-left:.04em}
+.services-sec{}
+@media (max-width:700px){.statement em,.statement .q{-webkit-text-stroke:1px var(--wine)}}
+#about{padding-bottom:clamp(20px,3vw,36px)}
+.testi::after{content:"”";position:absolute;right:30px;bottom:-110px;font-family:var(--serif);font-size:220px;line-height:1;color:var(--wine)}
+
+/* ---------- services ---------- */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc{border-radius:30px;padding:30px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .35s}
+.svc:hover{transform:translateY(-6px)}
+.svc:nth-child(1){background:var(--wine);color:var(--blush)}
+.svc:nth-child(2){background:var(--pink);color:var(--wine-deep)}
+.svc:nth-child(3){background:var(--cream);color:var(--wine);border:1.5px solid rgba(137,30,30,.15)}
+.svc .n{font-family:var(--display);font-size:20px;opacity:.6}
+.svc h4{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:38px;line-height:.95;margin:30px 0 12px}
+.svc p{font-size:16px;opacity:.92}
+
+/* ---------- booking form ---------- */
+.booking{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,4vw,50px);align-items:start;text-align:left;background:var(--wine);color:var(--blush);border-radius:44px;padding:clamp(20px,4vw,50px);margin:10px auto 40px;max-width:1100px;position:relative;overflow:hidden}
+.booking::before{content:"";position:absolute;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,124,179,.35),transparent 70%);right:-140px;top:-160px;pointer-events:none}
+.bk-photo{position:relative}
+.bk-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:30px;transform:rotate(-2deg);box-shadow:0 22px 50px rgba(0,0,0,.3)}
+.bk-sticker{position:absolute;right:-8px;bottom:18px;background:var(--pink);color:var(--wine-deep);font-family:var(--display);text-transform:uppercase;font-size:clamp(15px,1.6vw,20px);padding:10px 16px;border-radius:16px;transform:rotate(5deg);box-shadow:0 10px 26px rgba(0,0,0,.2)}
+.bk-form{position:relative;z-index:1}
+.bk-kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--pink)}
+.booking h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(40px,5.4vw,74px);line-height:.92;margin:10px 0 12px;color:#fff}
+.booking h3 i{font-family:var(--serif);text-transform:none;color:var(--pink)}
+.bk-sub{margin:0 0 22px;color:var(--blush);opacity:.9;font-size:16px;max-width:44ch}
+.booking form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.booking form label,.booking .fl{display:grid;gap:6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blush)}
+.booking .full{grid-column:1/-1}
+.booking input,.booking select,.booking textarea{font:15px var(--sans);border:0;border-radius:14px;padding:13px 15px;background:var(--blush);color:var(--ink);outline:none;transition:box-shadow .2s}
+.booking input:focus,.booking select:focus,.booking textarea:focus{box-shadow:0 0 0 3px var(--pink)}
+.booking textarea{min-height:100px;resize:vertical}
+.booking .pills{display:flex;flex-wrap:wrap;gap:8px}
+.booking .pills label{display:inline}
+.booking .pills input{position:absolute;opacity:0;pointer-events:none}
+.booking .pills span{display:inline-block;font:500 13px var(--sans);letter-spacing:0;text-transform:none;background:rgba(255,238,245,.14);color:var(--blush);border:1.5px solid rgba(255,238,245,.4);border-radius:99px;padding:8px 14px;cursor:pointer;transition:all .2s}
+.booking .pills input:checked+span{background:var(--pink);border-color:var(--pink);color:var(--wine-deep)}
+.bk-send{font:700 16px var(--sans);border:0;cursor:pointer;background:var(--pink);color:var(--wine-deep);border-radius:99px;padding:15px 28px;transition:transform .2s,background .2s}
+.bk-send:hover{transform:scale(1.04);background:#fff}
+.booking .sent{grid-column:1/-1;display:none;background:var(--blush);color:var(--wine);border-radius:20px;padding:22px;font-family:var(--serif);font-size:22px}
+.contact p.or{margin:0 auto 14px;font-size:16px}
+.contact .booking p.bk-sub{color:var(--blush);opacity:.9;margin:0 0 22px;max-width:44ch;font-size:16px}
+@media (max-width:800px){.booking{grid-template-columns:1fr;border-radius:28px}.bk-photo img{aspect-ratio:4/3}.booking form{grid-template-columns:1fr}}
+
+/* ---------- contact ---------- */
+.contact{text-align:center;padding-bottom:50px}
+.contact h2{font-family:var(--display);font-weight:400;color:var(--wine);text-transform:uppercase;font-size:clamp(80px,14vw,200px);line-height:.85}
+.contact h2 .outline{color:transparent;-webkit-text-stroke:2px var(--wine)}
+.contact p{max-width:44ch;margin:26px auto 34px;color:var(--wine-deep);font-size:19px}
+.email{display:inline-flex;align-items:center;gap:14px;background:var(--wine);color:var(--blush);border:0;font:inherit;font-weight:500;font-size:clamp(15px,2vw,20px);padding:18px 18px 18px 28px;border-radius:99px;cursor:pointer;transition:background .25s,transform .25s}
+.email:hover{background:var(--wine-deep);transform:scale(1.03)}
+.email .copy{background:var(--pink);color:var(--wine-deep);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:700}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.links a,.links span{text-decoration:none;border:1.5px solid var(--wine);color:var(--wine);border-radius:99px;padding:10px 18px;font-weight:500;font-size:15px;transition:all .2s}
+.links a:hover{background:var(--wine);color:var(--blush)}
+footer{text-align:center;font-size:13px;color:var(--wine);opacity:.7;padding:30px 0 40px}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(31,13,13,.78);backdrop-filter:blur(8px);display:none;place-items:center;padding:20px}
+.lb.open{display:grid;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.lb-in{display:grid;grid-template-columns:auto 280px;gap:28px;align-items:center;background:var(--blush);border-radius:36px;padding:26px;max-width:720px;width:100%;position:relative;animation:popin .35s cubic-bezier(.2,.8,.2,1)}
+.lb .phone{width:min(300px,62vw);box-shadow:none}
+.lb .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--pink);-webkit-text-stroke:.3px var(--wine)}
+.lb h5{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:44px;line-height:.92;color:var(--wine);margin:8px 0 12px}
+.lb p{color:var(--wine-deep);font-size:16px}
+.lb .x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--wine);color:var(--blush);font-size:22px;cursor:pointer}
+.lb .nav-b{display:flex;gap:8px;margin-top:22px}
+.lb .nav-b button{font:inherit;font-size:14px;border:1.5px solid var(--wine);background:transparent;color:var(--wine);border-radius:99px;padding:8px 16px;cursor:pointer}
+.lb .nav-b button:hover{background:var(--wine);color:var(--blush)}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--ink);color:var(--blush);padding:12px 22px;border-radius:99px;font-size:15px;z-index:120;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.toast.show{transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:110px;text-align:left}
+  .hero-media{margin-top:20px}
+  .sticker.s1{left:-24px}.sticker.s2{right:-16px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .case{grid-template-columns:1fr}
+
+
+
+  .services{grid-template-columns:1fr}
+  .lb-in{grid-template-columns:1fr;justify-items:center;text-align:center;max-height:94vh;overflow:auto}
+  .lb .nav-b{justify-content:center}
+  .nav-in a:not(.cta):nth-child(n+3){display:none}
+}
+@media (max-width:600px){
+  .gallery{grid-template-columns:repeat(2,1fr);gap:18px 12px}
+  .card{position:relative}
+.views{position:absolute;top:10px;right:10px;z-index:2;background:#fff;color:var(--wine);font-size:11px;font-weight:700;letter-spacing:.04em;padding:5px 10px;border-radius:99px;box-shadow:0 6px 16px rgba(94,18,18,.25)}
+.case .cp{position:relative}
+.case .views{top:-12px;right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}
+.case2{margin-top:clamp(18px,3vw,30px);background:var(--pink);color:var(--wine-deep)}
+.case2::before{content:"2X";color:rgba(137,30,30,.1)}
+.case2 .kicker{color:var(--wine)}
+.case2 h3 i{color:var(--blush);-webkit-text-stroke:1.2px var(--wine)}
+.case2 .cap{color:var(--wine-deep)}
+.case2 .phones{grid-template-columns:repeat(2,minmax(0,200px));justify-content:center}
+.toppick{position:absolute;top:10px;left:10px;z-index:2;background:var(--wine);color:var(--blush);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:99px;box-shadow:0 6px 16px rgba(94,18,18,.25)}
+.card .meta{flex-direction:column;align-items:flex-start;gap:4px;margin-top:8px}
+  .card .meta b{font-size:15px;line-height:1.2}
+  .card .meta span{font-size:10px;padding:3px 8px}
+  .brand-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .brand.has-logo img{position:absolute;inset:14% 12%;width:76%;height:72%;object-fit:contain;transition:transform .35s}
+.brand.cover img{inset:0;width:100%;height:100%;object-fit:cover}
+.brand.fh img{inset:0;width:100%;height:100%;object-fit:contain}
+.brand:hover img{transform:scale(1.06)}
+.brand .name{font-size:18px}
+  .stat{padding:20px 16px;border-radius:22px}
+  .svc{min-height:0}
+  .svc h4{margin-top:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (max-width:600px){section.contact h2{font-size:clamp(48px,15vw,80px)}.contact button.email{max-width:100%;font-size:12.5px;padding:12px 12px 12px 16px;gap:8px}}
+</style>
+</head>
+<body>
+
+<nav><div class="nav-in">
+  <a href="#work">Work</a><a href="#brands">Brands</a><a href="#about">About</a><a href="#brief" class="cta">Let's work together</a>
+</div></nav>
+
+<header class="wrap hero">
+  <div>
+    <span class="eyebrow"><span class="dot"></span>UGC CREATOR · TORONTO</span>
+    <h1><span>Phoebe</span><span class="outline">McDermott</span></h1>
+    <p class="lede">I make ads that <em>don't feel like ads</em>, and content people actually want to watch.</p>
+    <div class="niches">
+      <span>Food &amp; Bev</span><span>Restaurants</span><span>Tech</span><span>Wellness</span><span>Travel</span>
+    </div>
+  </div>
+  <div class="hero-media">
+    <div class="phone" id="heroPhone"></div>
+    <div class="sticker s1">20K+<small>ACROSS PLATFORMS</small></div>
+    <div class="sticker s2">Viral videos ✦</div>
+    <div class="sticker s3">Irish girl in Toronto 🇮🇪</div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+<section class="wrap" id="stats">
+  <div class="stats">
+    <div class="stat rv"><b data-count="20" data-suffix="K+">0</b><span>followers across Instagram &amp; TikTok</span></div>
+    <div class="stat rv"><b data-count="150" data-suffix="+">0</b><span>brands I've created for</span></div>
+    <div class="stat rv"><b data-count="4" data-suffix="×">0</b><span>repeat campaigns with Jollibee</span></div>
+    <div class="stat rv"><b data-count="300" data-suffix="K+">0</b><span>views on a single Jollibee video</span></div>
+  </div>
+</section>
+
+<section class="wrap" id="work">
+  <div class="sec-head rv">
+    <h2>The <i>work</i></h2>
+    <p>Hover over a video to preview it. Tap to watch it full screen. Filter by what you're looking for.</p>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section class="wrap" id="brands">
+  <div class="sec-head rv">
+    <h2>Brands I've <i>worked</i> with</h2>
+    <p>I've created content for 150+ brands, from global food chains to luxury residences. Here are a few of them.</p>
+  </div>
+  <div class="brand-grid" id="brandGrid"></div>
+</section>
+
+<section class="wrap">
+  <div class="case rv">
+    <div>
+      <span class="kicker">Brands that come back</span>
+      <h3>4 campaigns<br>with <i>Jollibee</i></h3>
+      <p>Jollibee trusted me with four separate campaigns. Each one was engaging, personality-led content that shows off their products in a fun, relatable way.</p>
+    </div>
+    <div class="phones" id="casePhones"></div>
+  </div>
+  <div class="case case2 rv">
+    <div>
+      <span class="kicker">Brands that come back</span>
+      <h3>2 campaigns<br>with <i>Tanuki</i></h3>
+      <p>Tanuki Sushi Bar &amp; Japanese Grill came back for a second collab: sushi spreads, city views and content that makes people want to order right now.</p>
+    </div>
+    <div class="phones" id="tanukiPhones"></div>
+  </div>
+</section>
+
+<section class="wrap testi-sec" id="testimonials">
+  <div class="sec-head rv">
+    <h2>Brand <i>love</i></h2>
+    <p>What brands say after working with me. Use the arrows or swipe to read the next one.</p>
+  </div>
+  <div class="tcar rv">
+    <div class="tc-track" id="tcTrack"></div>
+    <div class="tc-nav">
+      <button class="tc-btn" id="tcPrev" aria-label="Previous testimonial">←</button>
+      <div class="tc-dots" id="tcDots"></div>
+      <button class="tc-btn" id="tcNext" aria-label="Next testimonial">→</button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="about">
+  <div class="about">
+    <div class="phone rv" id="aboutPhone"></div>
+    <div class="about-text rv">
+      <h2>I am <span>Phoebe</span></h2>
+      <p>Hi, I'm Phoebe! I'm a Toronto-based creator and social media professional with a passion for turning everyday products into content people actually want to watch.</p>
+      <p>I've built an online community of over 20K followers, created multiple viral videos, and work professionally in social media, so I understand content from both the creator and the brand side.</p>
+      <p>I create UGC that feels natural to the feed while still having a purpose: strong hooks, engaging storytelling and clear product messaging, designed to stop the scroll and get people interested.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap statement-sec">
+  <p class="statement rv"><span class="q">“</span>Basically, I make ads that <em>don't feel like ads.</em><span class="q">”</span></p>
+</section>
+
+<section class="wrap services-sec">
+  <div class="sec-head rv"><h2>What I <i>do</i></h2></div>
+  <div class="services">
+    <div class="svc rv"><span class="n">01</span><div><h4>UGC video</h4><p>Scroll-stopping product content for your ads and socials: recipes, store-runs, unboxings, voiceovers and talking-head videos.</p></div></div>
+    <div class="svc rv"><span class="n">02</span><div><h4>Places &amp; experiences</h4><p>Restaurants, hotels, residences and local experiences, shown the way people actually live in Toronto.</p></div></div>
+    <div class="svc rv"><span class="n">03</span><div><h4>Social strategy</h4><p>I work professionally in social media, so I bring the brand side too: hooks, trends, captions and content built around what the feed rewards.</p></div></div>
+  </div>
+</section>
+
+<section class="wrap contact" id="contact">
+  <h2 class="rv">Let's <span class="outline">connect</span></h2>
+  <p class="rv">Got a product, a place or a launch you want people talking about? I'd love to hear about it.</p>
+  <div class="booking rv" id="brief">
+    <div class="bk-photo"><img src="img/hero.jpg" alt="Phoebe on a sunny patio"><span class="bk-sticker">Booking for 2027 ✦</span></div>
+    <div class="bk-form">
+      <span class="bk-kicker">The brief</span>
+      <h3>Send it. I'll show <i>them.</i></h3>
+      <p class="bk-sub">Tell me a little about your brand and what you need, and I'll get back to you with ideas.</p>
+      <form id="briefForm">
+        <input type="hidden" name="_subject" value="New brief from your portfolio ✦">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <label>Your name<input name="name" required></label>
+        <label>Brand<input name="brand" required></label>
+        <label class="full">Work email<input type="email" name="email" required></label>
+        <div class="full fl">What do you need?
+          <div class="pills">
+            <label><input type="radio" name="need" value="UGC videos" checked><span>UGC videos</span></label>
+            <label><input type="radio" name="need" value="Restaurant or place feature"><span>Restaurant or place feature</span></label>
+            <label><input type="radio" name="need" value="Social content for our account"><span>Social content</span></label>
+            <label><input type="radio" name="need" value="Not sure yet"><span>Not sure yet</span></label>
+          </div>
+        </div>
+        <label>Needed by<input name="date" placeholder="e.g. mid-January"></label>
+        <label>Budget<select name="budget"><option>Under $500</option><option>$500 – $1,000</option><option>$1,000 – $2,500</option><option>$2,500+</option><option>Not sure yet</option></select></label>
+        <label class="full">Tell me about it<textarea name="message" placeholder="The product, the goal, any must-says…"></textarea></label>
+        <div class="full bk-foot"><button class="bk-send" type="submit">Send brief →</button></div>
+        <div class="sent" id="sent">Thank you! Your brief is in, and I'll be in touch soon. ✦</div>
+      </form>
+    </div>
+  </div>
+  <p class="rv or">Prefer email? Tap to copy my address.</p>
+  <button class="email rv" id="emailBtn">phoebemcdermottmarketing@gmail.com <span class="copy">Copy</span></button>
+  <div class="links rv">
+    <a href="https://www.instagram.com/phoebemcdermott_/" target="_blank" rel="noopener">Instagram @phoebemcdermott_</a>
+    <a href="https://www.tiktok.com/@phoebemcdermott_" target="_blank" rel="noopener">TikTok @phoebemcdermott_</a>
+    <a href="https://www.linkedin.com/in/phoebetmcdermott" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+<footer>© Phoebe McDermott · UGC Creator · Toronto</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <div class="lb-in">
+    <button class="x" id="lbX" aria-label="Close">×</button>
+    <div class="phone" id="lbPhone"></div>
+    <div>
+      <span class="k" id="lbCat"></span>
+      <h5 id="lbTitle"></h5>
+      <p id="lbBrand"></p>
+      <div class="nav-b"><button id="lbPrev">← Prev</button><button id="lbNext">Next →</button></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   CONTENT — edit here to swap anything on the page.
+   For each video: set src to the clip's file name (e.g. "clips/recipe-1.mp4")
+   and optionally poster to a cover image. Leave src empty for a placeholder.
+   ===================================================================== */
+const VIDEOS = [
+  {cat:"Food & Bev",  style:"Taste test",     brand:"Jollibee", src:"clips/fb-1.mp4", poster:"img/fb-1.jpg", top:true, views:"300K+"},
+  {cat:"Tech",        style:"Budgeting app",  brand:"Waypoint Budget", src:"clips/d-1.mp4", poster:"img/d-1.jpg", top:true},
+  {cat:"Food & Bev",  style:"Recipe",         brand:"Rubicon", src:"clips/fb-4.mp4", poster:"img/fb-4.jpg", top:true},
+  {cat:"Food & Bev",  style:"Store-run",      brand:"", src:"clips/fb-3.mp4", poster:"img/fb-3.jpg"},
+  {cat:"Food & Bev",  style:"Recipe",         brand:"Rubicon", src:"clips/fb-2.mp4", poster:"img/fb-2.jpg"},
+  {cat:"Restaurants", style:"Fine dining",    brand:"", src:"clips/rs-4.mp4", poster:"img/rs-4.jpg"},
+  {cat:"Restaurants", style:"Summer patio",   brand:"", src:"clips/rs-1.mp4", poster:"img/rs-1.jpg"},
+  {cat:"Restaurants", style:"Interactive",    brand:"", src:"clips/rs-3.mp4", poster:"img/rs-3.jpg"},
+  {cat:"Restaurants", style:"Palestinian",    brand:"", src:"clips/rs-2.mp4", poster:"img/rs-2.jpg"},
+  {cat:"Restaurants", style:"Holiday dinner", brand:"", src:"clips/d-4.mp4", poster:"img/d-4.jpg"},
+  {cat:"Real Estate", style:"Rental building tour", brand:"Marlow by Fitzrovia", src:"clips/b-1.mp4", poster:"img/b-1.jpg"},
+  {cat:"Experiences", style:"Workshop",       brand:"", src:"clips/b-2.mp4", poster:"img/b-2.jpg"},
+  {cat:"Experiences", style:"Group class",    brand:"", src:"clips/b-5.mp4", poster:"img/b-5.jpg"},
+  {cat:"Experiences", style:"Adventure",      brand:"", src:"clips/b-6.mp4", poster:"img/b-6.jpg"},
+  {cat:"Experiences", style:"Escape room",    brand:"", src:"clips/b-7.mp4", poster:"img/b-7.jpg"},
+  {cat:"Tech",        style:"App review",     brand:"Havit", src:"clips/tc-1.mp4", poster:"img/tc-1.jpg"},
+  {cat:"Tech",        style:"Things to do",   brand:"TwoDay", src:"clips/d-5.mp4", poster:"img/d-5.jpg"},
+  {cat:"Tech",        style:"Talking-head",   brand:"", src:"clips/new-4.mp4", poster:"img/new-4.jpg"},
+  {cat:"Tech",        style:"Unboxing",       brand:"", src:"clips/d-2.mp4", poster:"img/d-2.jpg"},
+  {cat:"Wellness",    style:"Morning routine", brand:"Rubicon", src:"clips/new-2.mp4", poster:"img/new-2.jpg"},
+  {cat:"Wellness",    style:"Post-workout",   brand:"Rubicon", src:"clips/new-3.mp4", poster:"img/new-3.jpg"},
+  {cat:"Wellness",    style:"Educational",    brand:"Rubicon", src:"clips/new-1.mp4", poster:"img/new-1.jpg"},
+  {cat:"Wellness",    style:"Product review", brand:"GUM'vees", src:"clips/d-3.mp4", poster:"img/d-3.jpg"},
+  {cat:"Travel",      style:"Hotel stay",     brand:"The Muse New York", src:"clips/b-3.mp4", poster:"img/b-3.jpg"},
+  {cat:"Travel",      style:"Restaurant abroad", brand:"", src:"clips/b-4.mp4", poster:"img/b-4.jpg"},
+  {cat:"Travel",      style:"Day trip",       brand:"", src:"clips/b-8.mp4", poster:"img/b-8.jpg"},
+  {cat:"Travel",      style:"Travel day",     brand:"", src:"clips/b-9.mp4", poster:"img/b-9.jpg"},
+];
+const JOLLIBEE = [
+  {style:"Honey garlic chicken", src:"clips/fb-1.mp4", poster:"img/fb-1.jpg", views:"300K+"},
+  {style:"Korean BBQ × KATSEYE", src:"clips/jb-2.mp4", poster:"img/jb-2.jpg"},
+  {style:"Angus burger", src:"clips/jb-3.mp4", poster:"img/jb-3.jpg"},
+  {style:"Angus burger in-store", src:"clips/jb-4.mp4", poster:"img/jb-4.jpg"},
+];
+const HERO  = {style:"Hi, I'm Phoebe", src:"", poster:"img/hero.jpg"};
+const MARLOW = {style:"Building tour", src:"clips/b-1.mp4", poster:"img/b-1.jpg"};
+const ABOUT = {style:"Phoebe", src:"", poster:"img/about.jpg"};
+
+const BRANDS = [["Jollibee","Food & Bev","logos/jollibee.jpg","#c82037"],["HelloFresh","Food & Bev","logos/hellofresh.jpg","#ffffff"],["Factor","Food & Bev","logos/factor.jpg","#000000"],["Cravingly Good","Food & Bev","logos/cravinglygood.jpg","#465ec0"],["Bomboloni Boss","Café","logos/bomboloni.jpg","#ffffff"],["Nutry Nuts","Snacks","logos/nutrynuts.jpg","#191919"],["GUM'vees","Wellness","logos/gumvees.jpg","#ffffff"],["Rubicon","Beverage","logos/rubicon.jpg","linear-gradient(180deg,#0089d1,#013972)","fh"],["Flow","Beverage","logos/flow.jpg","#ffffff"],["Colio Estate Wines","Wine","logos/colio.jpg","#ffffff"],["Dave's Hot Chicken","Restaurant","logos/daves.jpg","#c22327"],["Portillo's","Restaurant","logos/portillos.jpg","#ffffff"],["Tanuki Sushi","Restaurant","logos/tanuki.jpg","#ffd571"],["3 Brasseurs","Restaurant","logos/brasseurs.jpg","#ffffff"],["Haidilao","Restaurant","logos/haidilao.jpg","#ffffff"],["Fitzrovia","Real estate","logos/fitzrovia.jpg","#ffffff"],["Aspire Residences","Real estate","logos/aspire.jpg","#ffffff"],["Landish","Real estate","logos/landish.jpg","#47c2fe"],["Waypoint Budget","Tech","logos/waypoint.jpg","#ffffff"],["Havit","Tech","logos/havit.jpg","#000000"],["Color Factory","Experience","logos/colorfactory.jpg","#ffffff"],["The Muse New York","Hotel","logos/muse.jpg","#000000"],["Monos","Travel","logos/monos.jpg","#ffffff"],["Chicago Fire FC","Sport","logos/chicagofire.jpg","#54d0f2",1]];
+const CATS = ["All","Food & Bev","Restaurants","Real Estate","Experiences","Tech","Wellness","Travel"];
+/* ===================================================================== */
+
+const $ = s=>document.querySelector(s);
+function screen(v,label){
+  const media = v.src
+    ? `<video src="${v.src}" ${v.poster?`poster="${v.poster}"`:''} muted loop playsinline preload="metadata"></video>`
+    : (v.poster?`<img src="${v.poster}" alt="">`:'');
+  const ph = (v.src||v.poster) ? '' : `<div class="ph"><small>${label||''}</small><span class="play"></span><span class="big">${v.style}</span></div>`;
+  return `<div class="screen">${media}${ph}</div>`;
+}
+$('#heroPhone').innerHTML = screen(HERO,'@phoebemcdermott_');
+$('#aboutPhone').innerHTML = screen(ABOUT,'Toronto');
+const TESTIMONIALS = [
+  {quote:"Working with Phoebe was awesome, and I really appreciated her positive attitude and collaborative approach. She was a pleasure to work with, consistently bringing professionalism, thoughtfulness, and a willingness to contribute.", who:"Marlow by Fitzrovia", role:"Rental property developer · Toronto", logo:"logos/fitzrovia.jpg"},
+  {quote:"It was such a pleasure working with Phoebe on this project! She was incredibly professional, collaborative, and brought a really creative concept to the reel. We loved working with her and would absolutely partner with her again on future campaigns.", who:"Brittany, Flow", role:"Flow Mineral Spring Water", logo:"logos/flow.jpg"},
+  {quote:"Working with Phoebe was so easy. She took the time to really learn our app before filming, brought her own ideas, and turned a normal day out in Toronto into videos we're happy to share. When we asked for one small change, she had it back to us right away. We'd love to work with her again in the future.", who:"Jamal", role:"Co-Founder, Waypoint Budget", logo:"logos/waypoint.jpg"},
+];
+$('#tcTrack').innerHTML = TESTIMONIALS.map((t,i)=>`
+  <figure class="tc-slide${i%2?' alt':''}">
+    <img class="tc-logo" src="${t.logo}" alt="${t.who}">
+    <div>
+      <span class="kicker">Testimonial ${i+1} of ${TESTIMONIALS.length}</span>
+      <blockquote>${t.quote}</blockquote>
+      <figcaption><b>${t.who}</b><span>${t.role}</span></figcaption>
+    </div>
+  </figure>`).join('');
+$('#tcDots').innerHTML = TESTIMONIALS.map((_,i)=>`<button aria-label="Testimonial ${i+1}" data-i="${i}"></button>`).join('');
+let tci=0;
+function tcGo(i){tci=(i+TESTIMONIALS.length)%TESTIMONIALS.length; $('#tcTrack').style.transform=`translateX(-${tci*100}%)`; document.querySelectorAll('#tcDots button').forEach((d,k)=>d.classList.toggle('on',k===tci));}
+$('#tcPrev').onclick=()=>tcGo(tci-1); $('#tcNext').onclick=()=>tcGo(tci+1);
+$('#tcDots').addEventListener('click',e=>{const d=e.target.closest('button'); if(d) tcGo(+d.dataset.i);});
+let tx=null; const tcar=$('.tcar');
+tcar.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+tcar.addEventListener('touchend',e=>{if(tx===null) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>40) tcGo(tci+(dx<0?1:-1)); tx=null;});
+tcGo(0);
+$('#casePhones').innerHTML = JOLLIBEE.map(v=>`<div class="cp">${v.views?`<span class="views">🔥 ${v.views} views</span>`:''}<div class="phone">${screen(v,'Jollibee')}</div><span class="cap">${v.style}</span></div>`).join('');
+const TANUKI = [
+  {style:"Sushi night in", src:"clips/tk-1.mp4", poster:"img/tk-1.jpg"},
+  {style:"Sushi by the lake", src:"clips/tk-2.mp4", poster:"img/tk-2.jpg"},
+];
+$('#tanukiPhones').innerHTML = TANUKI.map(v=>`<div class="cp"><div class="phone">${screen(v,'Tanuki')}</div><span class="cap">${v.style}</span></div>`).join('');
+
+// marquee
+const mq = BRANDS.map(b=>`<span>${b[0]}</span>`).join('');
+$('#marquee').innerHTML = mq+mq;
+
+// brands
+$('#brandGrid').innerHTML = BRANDS.map(b=>`<div class="brand rv${b[2]?' has-logo':''}${b[4]===1?' cover':''}${b[4]==='fh'?' fh':''}" ${b[2]?`style="background:${b[3]}"`:''}>${b[2]?`<img src="${b[2]}" alt="${b[0]}">`:`<span class="name">${b[0]}</span>`}<span class="tag">${b[0]} · ${b[1]}</span></div>`).join('');
+
+// filters + gallery
+let active="All";
+$('#filters').innerHTML = CATS.map(c=>{
+  const n = c==="All"?VIDEOS.length:VIDEOS.filter(v=>v.cat===c).length;
+  return `<button data-c="${c}" class="${c===active?'on':''}">${c}<sup>${n}</sup></button>`;
+}).join('');
+$('#gallery').innerHTML = VIDEOS.map((v,i)=>`
+  <div class="card" data-c="${v.cat}" data-i="${i}">
+    <div class="phone">${screen(v,v.cat)}</div>
+    ${v.top?'<span class="toppick">★ Top pick</span>':''}${v.views?`<span class="views">🔥 ${v.views} views</span>`:''}<div class="meta"><b>${v.brand?v.brand+' · '+v.style:v.style}</b><span>${v.cat}</span></div>
+  </div>`).join('');
+$('#filters').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  active=b.dataset.c;
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  let d=0;
+  document.querySelectorAll('.card').forEach(c=>{
+    const show = active==="All"||c.dataset.c===active;
+    c.classList.toggle('hide',!show); c.classList.remove('pop');
+    if(show){ void c.offsetWidth; c.style.animationDelay=(d++*45)+'ms'; c.classList.add('pop'); }
+  });
+});
+
+// hover to play
+document.addEventListener('mouseover',e=>{const c=e.target.closest('.card,.case .cp,.hero-media,.about .phone'); if(!c) return; const v=c.querySelector('video'); if(v) v.play().catch(()=>{});});
+document.addEventListener('mouseout',e=>{const c=e.target.closest('.card,.case .cp,.hero-media,.about .phone'); if(!c||c.contains(e.relatedTarget)) return; const v=c.querySelector('video'); if(v&&v.muted){v.pause();}});
+
+// lightbox
+let cur=0;
+function visible(){return [...document.querySelectorAll('.card:not(.hide)')].map(c=>+c.dataset.i);}
+function openLB(i){
+  cur=i; const v=VIDEOS[i];
+  $('#lbPhone').innerHTML = screen(v,v.cat);
+  const vid=$('#lbPhone video'); if(vid){vid.muted=false; vid.controls=true; vid.play().catch(()=>{vid.muted=true;vid.play().catch(()=>{});});}
+  $('#lbCat').textContent=v.cat; $('#lbTitle').textContent=v.style;
+  $('#lbBrand').textContent = v.brand?`Created for ${v.brand}`:'UGC by Phoebe McDermott';
+  $('#lb').classList.add('open');
+}
+function closeLB(){ $('#lb').classList.remove('open'); $('#lbPhone').innerHTML=''; }
+function step(d){const vis=visible(); const k=vis.indexOf(cur); openLB(vis[(k+d+vis.length)%vis.length]);}
+$('#gallery').addEventListener('click',e=>{const c=e.target.closest('.card'); if(c) openLB(+c.dataset.i);});
+$('#lbX').onclick=closeLB; $('#lbPrev').onclick=()=>step(-1); $('#lbNext').onclick=()=>step(1);
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb') closeLB();});
+document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('open'))return; if(e.key==='Escape')closeLB(); if(e.key==='ArrowRight')step(1); if(e.key==='ArrowLeft')step(-1);});
+
+// booking form: sends to Phoebe's inbox via FormSubmit on the live site
+$('#briefForm').addEventListener('submit',async e=>{
+  e.preventDefault(); const f=e.target;
+  const live=/github\.io$|phoebemcdermottportfolio\.com$/.test(location.hostname);
+  if(!live){ toast('The form sends once this is on your live site ✦'); return; }
+  const btn=f.querySelector('.bk-send'); btn.disabled=true; btn.textContent='Sending…';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/phoebemcdermottmarketing@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
+    if(!r.ok) throw new Error();
+    [...f.children].forEach(x=>{ if(x.id!=='sent') x.style.display='none'; });
+    $('#sent').style.display='block';
+  }catch(_){ btn.disabled=false; btn.textContent='Send brief →'; toast('Something went wrong. Please email me instead.'); }
+});
+// copy email
+function toast(t){const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2200);}
+$('#emailBtn').onclick=async()=>{
+  try{await navigator.clipboard.writeText('phoebemcdermottmarketing@gmail.com'); toast('Email copied ✦ talk soon!');}
+  catch(_){toast('phoebemcdermottmarketing@gmail.com');}
+};
+
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting) return;
+  en.target.classList.add('in'); io.unobserve(en.target);
+  const b=en.target.querySelector('[data-count]');
+  if(b){const end=+b.dataset.count, suf=b.dataset.suffix||''; const t0=performance.now();
+    (function tick(t){const p=Math.min((t-t0)/1100,1); b.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suf; if(p<1) requestAnimationFrame(tick);})(t0);}
+}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// subtle tilt on hero phone
+const hp=$('#heroPhone');
+document.addEventListener('mousemove',e=>{
+  const x=(e.clientX/innerWidth-.5), y=(e.clientY/innerHeight-.5);
+  hp.style.transform=`rotate(${4+x*4}deg) translate(${x*10}px,${y*10}px)`;
+});
+</script>
+</body>
+</html>
